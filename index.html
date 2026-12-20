@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Jasmine Janaé Charleston — entry-level IT help desk and technical support candidate in the Tallahassee, FL area. DollfaceTech.">
+<link rel="icon" href="data:,">
+<title>Jasmine Janaé Charleston — IT Help Desk &amp; Technical Support | DollfaceTech</title>
+<style>
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2rem}
+  body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+
+  :root{
+    color-scheme:light dark;
+    --bg:#fbf9fc; --surface:#ffffff; --surface2:#f4eef5;
+    --ink:#211527; --muted:#6b5b70; --faint:#97869c;
+    --line:#e5d9e8; --line2:#d3c0d9;
+    --plum:#3b1d3f; --plum2:#57295a; --rose:#b73a63; --rose-soft:#fbe9ef;
+    --mint:#137a5a; --mint-soft:#e2f2ec; --amber:#9a6206; --amber-soft:#fdf0d7;
+    --on-plum:#f7eef8; --on-plum-muted:#cdb6d4;
+    --shadow:0 18px 45px rgba(59,29,63,.10);
+    --serif:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#17101b; --surface:#211627; --surface2:#2a1c31;
+      --ink:#f3eaf5; --muted:#c3aec9; --faint:#9c84a4;
+      --line:#3a2942; --line2:#4d3757;
+      --plum:#2b1530; --plum2:#3d1e44; --rose:#f08bab; --rose-soft:#3d2030;
+      --mint:#5fd3ab; --mint-soft:#17352b; --amber:#f2c36b; --amber-soft:#3a2c12;
+      --on-plum:#f7eef8; --on-plum-muted:#cdb6d4;
+      --shadow:0 18px 45px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto} *{transition:none!important}}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16.5px;line-height:1.62;-webkit-font-smoothing:antialiased}
+  a{color:var(--rose)}
+  ::selection{background:var(--rose);color:#fff}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 22px}
+
+  /* ---------- top bar ---------- */
+  .topbar{border-bottom:1px solid var(--line)}
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+  .brand{font-family:var(--mono);font-size:15px;font-weight:700;letter-spacing:.02em;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:9px;min-height:36px}
+  .brand .dot{width:10px;height:10px;border-radius:50%;background:var(--rose);box-shadow:0 0 0 4px var(--rose-soft)}
+  .brand em{color:var(--rose);font-style:normal}
+  nav{display:flex;gap:4px;flex-wrap:wrap}
+  nav a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:600;padding:8px 11px;border-radius:8px;min-height:36px;display:inline-flex;align-items:center}
+  nav a:hover{color:var(--ink);background:var(--surface2)}
+
+  /* ---------- hero ---------- */
+  .hero{padding:64px 0 58px}
+  .hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:52px;align-items:center}
+  .status-line{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mint);background:var(--mint-soft);padding:7px 13px;border-radius:999px}
+  .status-line i{width:8px;height:8px;border-radius:50%;background:var(--mint);flex:none}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(42px,6.4vw,68px);line-height:1.04;letter-spacing:-.015em;margin:22px 0 0}
+  h1 em{font-style:italic;color:var(--rose)}
+  .headline{font-size:clamp(18px,2.4vw,21px);font-weight:650;line-height:1.4;margin:20px 0 0}
+  .place{color:var(--muted);margin:7px 0 0;font-size:15.5px}
+  .lede{color:var(--muted);font-size:17.5px;line-height:1.68;margin:22px 0 0;max-width:34em}
+  .lede strong{color:var(--ink);font-weight:650}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+  .btn{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:12px 20px;border-radius:12px;font-weight:700;font-size:15px;text-decoration:none;transition:transform .15s ease,background .15s ease,border-color .15s ease}
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--plum);color:var(--on-plum)}
+  .btn-primary:hover{background:var(--plum2)}
+  @media (prefers-color-scheme:dark){.btn-primary{background:var(--rose);color:#2a0f1c}.btn-primary:hover{background:#f7a3bd}}
+  .btn-ghost{border:1.5px solid var(--line2);color:var(--ink);background:var(--surface)}
+  .btn-ghost:hover{border-color:var(--rose);color:var(--rose)}
+  .btn svg{flex:none}
+
+  /* ticket summary panel */
+  .panel{background:var(--plum);color:var(--on-plum);border-radius:20px;padding:26px 26px 10px;box-shadow:var(--shadow)}
+  .panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:18px;border-bottom:1px solid rgba(247,238,248,.16)}
+  .panel-head .t{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--on-plum-muted)}
+  .panel-head .live{font-family:var(--mono);font-size:11.5px;font-weight:700;color:#7fe3c0;display:inline-flex;gap:7px;align-items:center}
+  .panel-head .live i{width:7px;height:7px;border-radius:50%;background:#7fe3c0}
+  .stat{display:flex;align-items:baseline;gap:16px;padding:17px 0;border-bottom:1px solid rgba(247,238,248,.10)}
+  .stat:last-child{border-bottom:0}
+  .stat .n{font-family:var(--serif);font-size:40px;line-height:1;min-width:104px;letter-spacing:-.01em}
+  .stat .n small{font-size:20px;color:var(--on-plum-muted)}
+  .stat .d{font-size:14px;line-height:1.45;color:var(--on-plum-muted)}
+  .stat .d b{display:block;color:var(--on-plum);font-size:15px}
+  .bar{height:6px;border-radius:99px;background:rgba(247,238,248,.16);margin-top:9px;overflow:hidden;max-width:190px}
+  .bar i{display:block;height:100%;border-radius:99px;background:#f08bab}
+
+  /* ---------- sections ---------- */
+  section{padding:56px 0;border-top:1px solid var(--line)}
+  .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:12px;flex-wrap:wrap}
+  .sec-head .no{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--rose)}
+  h2{font-family:var(--serif);font-weight:400;font-size:clamp(28px,4vw,38px);letter-spacing:-.01em;margin:0;line-height:1.15}
+  .sec-sub{color:var(--muted);max-width:42em;margin:0 0 34px;font-size:16px}
+
+  /* how I work */
+  .principles{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--surface)}
+  .principle{padding:26px 26px 28px}
+  .principle + .principle{border-left:1px solid var(--line)}
+  .principle .k{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--faint);letter-spacing:.1em}
+  .principle h3{font-size:17.5px;margin:12px 0 8px;line-height:1.35}
+  .principle p{margin:0;color:var(--muted);font-size:15px;line-height:1.62}
+
+  /* projects */
+  .project{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
+  .project + .project{margin-top:26px}
+  .project-grid{display:grid;grid-template-columns:1.05fr .95fr}
+  .project-body{padding:34px 36px 36px}
+  .tag{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding:6px 11px;border-radius:999px}
+  .tag-live{background:var(--mint-soft);color:var(--mint)}
+  .tag-progress{background:var(--amber-soft);color:var(--amber)}
+  .tag i{width:7px;height:7px;border-radius:50%;background:currentColor}
+  .project h3{font-family:var(--serif);font-weight:400;font-size:32px;margin:16px 0 4px;line-height:1.15}
+  .project .role{color:var(--rose);font-weight:700;font-size:14.5px;margin:0 0 16px}
+  .project p{color:var(--muted);margin:0 0 14px;font-size:15.5px}
+  .project p strong{color:var(--ink)}
+  .checklist{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:9px 20px}
+  .checklist li{display:flex;gap:9px;font-size:14.5px;line-height:1.45;color:var(--ink)}
+  .checklist svg{flex:none;margin-top:3px;color:var(--mint)}
+  .project-link{display:inline-flex;align-items:center;gap:8px;margin-top:24px;font-weight:750;font-size:15px;text-decoration:none;min-height:40px}
+  .project-link:hover{text-decoration:underline;text-underline-offset:4px}
+  .project-link .url{font-family:var(--mono);font-size:12.5px;font-weight:400;color:var(--faint);display:block;margin-top:2px}
+
+  .visual{background:var(--plum);color:var(--on-plum);padding:30px 30px 26px;display:flex;flex-direction:column;justify-content:center;gap:20px;min-height:300px}
+  .visual .vlabel{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--on-plum-muted);display:flex;justify-content:space-between;gap:10px}
+  .stem{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center}
+  .stem .name{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--on-plum-muted);text-transform:uppercase}
+  .wave{display:flex;align-items:center;gap:2.5px;height:38px;overflow:hidden}
+  .wave i{flex:1;border-radius:2px;background:#f08bab;min-width:2px}
+  .stem:nth-child(3) .wave i{background:#b794e6}
+  .stem:nth-child(4) .wave i{background:#7fe3c0}
+  .stem:nth-child(5) .wave i{background:#f2c36b}
+  .visual .vfoot{display:flex;gap:8px;flex-wrap:wrap}
+  .visual .vfoot span{font-family:var(--mono);font-size:11.5px;padding:6px 10px;border:1px solid rgba(247,238,248,.25);border-radius:999px;color:var(--on-plum-muted)}
+
+  .visual-light{background:var(--surface2);color:var(--ink);padding:30px;display:flex;align-items:center}
+  .ticket-ui{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;width:100%;box-shadow:0 12px 30px rgba(59,29,63,.08)}
+  .ticket-ui .row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .ticket-ui .id{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--faint)}
+  .ticket-ui .prio{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--amber);background:var(--amber-soft);padding:4px 9px;border-radius:999px}
+  .ticket-ui .title{font-weight:700;font-size:15.5px;margin:10px 0 16px;line-height:1.4}
+  .field{border:1.5px solid var(--line2);border-radius:10px;padding:11px 13px;font-size:13.5px;color:var(--faint);background:var(--bg)}
+  .field b{display:block;font-size:11px;font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--rose);margin-bottom:4px}
+  .ticket-ui .close-btn{margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .ticket-ui .hint{font-size:12.5px;color:var(--muted)}
+  .ticket-ui .fake-btn{font-size:13.5px;font-weight:750;padding:9px 15px;border-radius:9px;background:var(--surface2);color:var(--faint);border:1px solid var(--line)}
+
+  /* troubleshooting tickets */
+  .tickets{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .ticket{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column}
+  .ticket .meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}
+  .ticket .id{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--faint)}
+  .resolved{font-family:var(--mono);font-size:11px;font-weight:800;letter-spacing:.09em;color:var(--mint);background:var(--mint-soft);padding:5px 10px;border-radius:999px;display:inline-flex;gap:6px;align-items:center}
+  .ticket h3{font-size:17.5px;line-height:1.38;margin:0 0 10px}
+  .ticket p{color:var(--muted);font-size:14.5px;line-height:1.65;margin:0}
+  .ticket .lesson{margin-top:auto;padding-top:18px}
+  .ticket .lesson div{border-top:1px dashed var(--line2);padding-top:14px;font-size:13.5px;line-height:1.55}
+  .ticket .lesson b{font-family:var(--mono);font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--rose);display:block;margin-bottom:4px}
+
+  /* skills + education rows */
+  .rows{border-top:1px solid var(--line)}
+  .row-item{display:grid;grid-template-columns:250px 1fr;gap:36px;padding:24px 4px;border-bottom:1px solid var(--line)}
+  .row-item h3{font-size:16.5px;margin:0;line-height:1.4}
+  .row-item h3 small{display:block;font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-bottom:6px}
+  .row-item p{margin:0;color:var(--muted);font-size:15.5px}
+  .row-item p strong{color:var(--ink)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+  .chips span{font-size:13.5px;font-weight:600;background:var(--surface);border:1px solid var(--line);padding:7px 12px;border-radius:999px}
+  .edu-note{font-family:var(--mono);font-size:12.5px;color:var(--rose);font-weight:700}
+
+  /* contact */
+  .contact{border-top:0;padding-top:10px;padding-bottom:70px}
+  .contact-card{background:var(--plum);color:var(--on-plum);border-radius:24px;padding:52px 48px;box-shadow:var(--shadow)}
+  .contact-card h2{color:var(--on-plum);max-width:14em}
+  .contact-card h2 em{font-style:italic;color:#f08bab}
+  .contact-card p{color:var(--on-plum-muted);max-width:38em;margin:18px 0 0;font-size:16.5px}
+  .contact-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+  .clink{display:inline-flex;align-items:center;gap:11px;min-height:54px;padding:13px 20px;border-radius:13px;text-decoration:none;font-weight:700;font-size:15px}
+  .clink-mail{background:#f08bab;color:#2a0f1c}
+  .clink-mail:hover{background:#f7a3bd}
+  .clink-gh{border:1.5px solid rgba(247,238,248,.35);color:var(--on-plum)}
+  .clink-gh:hover{border-color:#f08bab;color:#f08bab}
+  .clink small{display:block;font-family:var(--mono);font-weight:400;font-size:12px;opacity:.75}
+
+  footer{border-top:1px solid var(--line);padding:26px 0 34px}
+  footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:var(--faint);font-size:13.5px}
+  footer .fbrand{font-family:var(--mono);font-weight:700;color:var(--muted)}
+  footer a{color:var(--muted);text-decoration:none;padding:6px 0;display:inline-block}
+  footer a:hover{color:var(--rose)}
+
+  @media (max-width:860px){
+    .hero{padding:44px 0 46px}
+    .hero-grid{grid-template-columns:1fr;gap:38px}
+    .project-grid{grid-template-columns:1fr}
+    .visual{min-height:0}
+    .tickets{grid-template-columns:1fr}
+    .principles{grid-template-columns:1fr}
+    .principle + .principle{border-left:0;border-top:1px solid var(--line)}
+    .row-item{grid-template-columns:1fr;gap:10px;padding:22px 2px}
+    .contact-card{padding:38px 26px}
+    .project-body{padding:28px 24px 30px}
+    section{padding:46px 0}
+  }
+  @media (max-width:480px){
+    .checklist{grid-template-columns:1fr}
+    .stat .n{min-width:88px;font-size:34px}
+    .cta .btn,.contact-links .clink{width:100%;justify-content:center}
+    .clink{justify-content:flex-start}
+    nav a{padding:8px 8px;font-size:13.5px}
+    .stem{grid-template-columns:52px 1fr;gap:10px}
+  }
+  @media print{
+    nav,.cta{display:none}
+    body{background:#fff}
+    section{padding:30px 0}
+    .project,.panel,.contact-card{box-shadow:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="dot" aria-hidden="true"></span><span class="wordmark">Dollface<em>Tech</em></span></a>
+    <nav aria-label="Sections">
+      <a href="#projects">Projects</a>
+      <a href="#troubleshooting">Troubleshooting</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="status-line"><i aria-hidden="true"></i>Open to entry-level IT roles</span>
+        <h1>Jasmine <em>Janaé</em> Charleston</h1>
+        <p class="headline">Entry-Level IT Help Desk / Technical Support</p>
+        <p class="place">Tallahassee, FL area &nbsp;·&nbsp; DollfaceTech</p>
+        <p class="lede">Hands-on service desk training, <strong>74 resolved practice tickets</strong>, and a customer-facing work history. I work a problem one step at a time, explain it in plain language, and follow through until it&rsquo;s fixed.</p>
+        <p class="lede">My background is in audio technology and music production &mdash; including building, testing, and deploying a live web-based audio mixing tool.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="mailto:janaeenimsaj@gmail.com">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+            Email me
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/dollfacetech" target="_blank" rel="noopener">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            github.com/dollfacetech
+          </a>
+        </div>
+      </div>
+
+      <aside class="panel" aria-label="Training progress at a glance">
+        <div class="panel-head">
+          <span class="t">Service desk &mdash; at a glance</span>
+          <span class="live"><i aria-hidden="true"></i>ACTIVE</span>
+        </div>
+        <div class="stat">
+          <div class="n">74</div>
+          <div class="d"><b>Simulated tickets resolved</b>Prioritizing, working the queue, and writing ticket notes
+            <div class="bar" aria-hidden="true"><i style="width:74%"></i></div>
+          </div>
+        </div>
+        <div class="stat">
+          <div class="n">1,645</div>
+          <div class="d"><b>Points &middot; 10 badges</b>First-Line Support and IT Support Foundations ranks</div>
+        </div>
+        <div class="stat">
+          <div class="n">5<small> / 6</small></div>
+          <div class="d"><b>Google IT Support modules done</b>Technical Support Fundamentals &mdash; final module completing December 2026
+            <div class="bar" aria-hidden="true"><i style="width:83%"></i></div>
+          </div>
+        </div>
+        <div class="stat">
+          <div class="n">1</div>
+          <div class="d"><b>Live web app shipped</b>StemRush, built, tested, and deployed on Cloudflare</div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- HOW I WORK -->
+  <section aria-labelledby="how-h">
+    <div class="wrap">
+      <div class="sec-head"><span class="no">01</span><h2 id="how-h">How I work a problem</h2></div>
+      <p class="sec-sub">Years of customer-facing work and audio technology taught me the same lesson the service desk runs on: the fix only counts when the person on the other end understands it and it stays fixed.</p>
+      <div class="principles">
+        <div class="principle">
+          <div class="k">STEP 01</div>
+          <h3>One step at a time</h3>
+          <p>Isolate before I replace. Hardware, software, or settings &mdash; I rule things out in order instead of guessing, so the real cause has nowhere to hide.</p>
+        </div>
+        <div class="principle">
+          <div class="k">STEP 02</div>
+          <h3>Plain language, always</h3>
+          <p>No jargon walls. I explain what&rsquo;s happening in words the person in front of me actually uses, whether they&rsquo;re technical or not.</p>
+        </div>
+        <div class="principle">
+          <div class="k">STEP 03</div>
+          <h3>Follow through until fixed</h3>
+          <p>A ticket isn&rsquo;t done because I tried something. It&rsquo;s done when the fix is verified, documented, and the user can get back to work.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" aria-labelledby="projects-h">
+    <div class="wrap">
+      <div class="sec-head"><span class="no">02</span><h2 id="projects-h">Projects</h2></div>
+      <p class="sec-sub">Real things, built and tested &mdash; not coursework exercises. One is live on the internet today; the other is the help desk tool I wished existed while training.</p>
+
+      <article class="project">
+        <div class="project-grid">
+          <div class="project-body">
+            <span class="tag tag-live"><i aria-hidden="true"></i>Live &middot; Deployed on Cloudflare</span>
+            <h3>StemRush</h3>
+            <p class="role">Stem-mixing web app &mdash; built, tested &amp; deployed</p>
+            <p>A web-based audio mixing tool that takes a song&rsquo;s separate stems and turns them into a finished mix. I built it, <strong>tested it feature by feature, reported bugs, and verified the fixes</strong> before deploying it live &mdash; the same test, report, re-test loop a support team runs on any product.</p>
+            <ul class="checklist">
+              <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Per-stem controls</li>
+              <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Waveforms</li>
+              <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Effects</li>
+              <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Tempo detection</li>
+              <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Loudness checks</li>
+              <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Presets</li>
+              <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>ZIP delivery</li>
+              <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Bug reports &amp; verified fixes</li>
+            </ul>
+            <a class="project-link" href="https://stemrush.stemrushaudio.workers.dev" target="_blank" rel="noopener">
+              <span>Open the live app
+                <span class="url">stemrush.stemrushaudio.workers.dev</span>
+              </span>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+          </div>
+          <div class="visual" aria-hidden="true">
+            <div class="vlabel"><span>StemRush &mdash; mix session</span><span>4 stems</span></div>
+            <div class="stem"><span class="name">Vocals</span><div class="wave" data-wave="vocals"></div></div>
+            <div class="stem"><span class="name">Drums</span><div class="wave" data-wave="drums"></div></div>
+            <div class="stem"><span class="name">Bass</span><div class="wave" data-wave="bass"></div></div>
+            <div class="stem"><span class="name">Keys</span><div class="wave" data-wave="keys"></div></div>
+            <div class="vfoot"><span>tempo detected</span><span>loudness checked</span><span>preset applied</span><span>ZIP ready</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-grid">
+          <div class="project-body">
+            <span class="tag tag-progress"><i aria-hidden="true"></i>In progress</span>
+            <h3>Help Desk Ticket Tracker</h3>
+            <p class="role">A small tool built from service desk training</p>
+            <p>After working 74 practice tickets, one habit stood out as the difference between a good queue and a messy one: <strong>documentation</strong>. So I&rsquo;m building a ticket tracker with one rule baked in &mdash; <strong>a resolution is required before a ticket can be closed</strong>.</p>
+            <p>No &ldquo;closed, no notes.&rdquo; Every ticket has to say what was wrong and what fixed it, so the next person who sees that problem starts ahead instead of starting over.</p>
+          </div>
+          <div class="visual-light" aria-hidden="true">
+            <div class="ticket-ui">
+              <div class="row"><span class="id">TICKET #0042</span><span class="prio">PRIORITY: NORMAL</span></div>
+              <p class="title">Printer printing faint &mdash; user already replaced the ink</p>
+              <div class="field"><b>Resolution &mdash; required</b>What was wrong, and what fixed it&hellip;</div>
+              <div class="close-btn">
+                <span class="hint">Add a resolution to close this ticket</span>
+                <span class="fake-btn">Close ticket</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- TROUBLESHOOTING -->
+  <section id="troubleshooting" aria-labelledby="ts-h">
+    <div class="wrap">
+      <div class="sec-head"><span class="no">03</span><h2 id="ts-h">Hands-on troubleshooting</h2></div>
+      <p class="sec-sub">Real devices, real people, real fixes &mdash; the kind of calls that never make it into a textbook because the obvious answer is usually the wrong one.</p>
+      <div class="tickets">
+        <article class="ticket">
+          <div class="meta"><span class="id">CASE 01 &middot; SMART HOME</span><span class="resolved">&#10003; RESOLVED</span></div>
+          <h3>A ring light and an Alexa, both &ldquo;broken&rdquo; at once</h3>
+          <p>Two devices down at the same time looks like one big problem. It wasn&rsquo;t. I separated them and worked each one on its own &mdash; they had two completely separate causes, and treating them as a single fault would have fixed neither.</p>
+          <div class="lesson"><div><b>The lesson</b>Same moment doesn&rsquo;t mean same cause. Isolate first.</div></div>
+        </article>
+        <article class="ticket">
+          <div class="meta"><span class="id">CASE 02 &middot; TABLET</span><span class="resolved">&#10003; RESOLVED</span></div>
+          <h3>An iPad that wouldn&rsquo;t power on</h3>
+          <p>A dead screen gets written off as dead hardware fast. I worked the power recovery steps in order before concluding anything about the device itself &mdash; and brought it back.</p>
+          <div class="lesson"><div><b>The lesson</b>&ldquo;Won&rsquo;t turn on&rdquo; is a symptom, not a diagnosis.</div></div>
+        </article>
+        <article class="ticket">
+          <div class="meta"><span class="id">CASE 03 &middot; PRINTER</span><span class="resolved">&#10003; RESOLVED</span></div>
+          <h3>The printer everyone blamed on ink</h3>
+          <p>The easy answer was ink, so I ruled ink out first instead of replacing it on a guess. With that eliminated, a reset and recalibration got the printer printing properly again.</p>
+          <div class="lesson"><div><b>The lesson</b>Rule out the obvious &mdash; don&rsquo;t just replace it.</div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" aria-labelledby="skills-h">
+    <div class="wrap">
+      <div class="sec-head"><span class="no">04</span><h2 id="skills-h">Technical skills</h2></div>
+      <p class="sec-sub">What I can sit down and do on day one &mdash; listed honestly, including the things I&rsquo;m still a beginner at.</p>
+      <div class="rows">
+        <div class="row-item">
+          <h3><small>Service desk</small>Help desk practice</h3>
+          <p><strong>74 simulated tickets resolved</strong> &mdash; prioritizing a queue, working tickets in order of impact, and writing clear ticket notes another technician could pick up cold.</p>
+        </div>
+        <div class="row-item">
+          <h3><small>Diagnosis</small>Troubleshooting</h3>
+          <p>Separating <strong>hardware vs. software vs. settings</strong> before touching anything. Isolate, rule out, fix, verify.</p>
+        </div>
+        <div class="row-item">
+          <h3><small>Devices &amp; systems</small>Platforms I support</h3>
+          <div class="chips">
+            <span>macOS</span><span>iOS / iPadOS</span><span>Phones</span><span>Tablets</span><span>Printers</span><span>Alexa &amp; smart home</span><span>Wi-Fi devices</span>
+          </div>
+        </div>
+        <div class="row-item">
+          <h3><small>Software</small>Testing &amp; code</h3>
+          <p>Web-app testing and bug reporting from shipping StemRush &mdash; reproduce it, report it, verify the fix. Beginner <strong>HTML, CSS, JavaScript, and Python</strong>, and actively building with them.</p>
+        </div>
+        <div class="row-item">
+          <h3><small>People</small>Customer support</h3>
+          <p>A customer-facing work history, plain-language explanations, and <strong>documentation</strong> treated as part of the fix &mdash; not paperwork after it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education" aria-labelledby="edu-h">
+    <div class="wrap">
+      <div class="sec-head"><span class="no">05</span><h2 id="edu-h">Education &amp; certifications</h2></div>
+      <p class="sec-sub">A design degree, Google&rsquo;s IT training in progress, and ranked service desk simulation work &mdash; with the status of each stated exactly as it stands.</p>
+      <div class="rows">
+        <div class="row-item">
+          <h3><small>Degree</small>Associate of Science, Graphic Design</h3>
+          <p><strong>Tallahassee Community College.</strong> Design training that shows up in the work: clear interfaces, clear documentation, and an eye for how a non-technical person actually reads a screen.</p>
+        </div>
+        <div class="row-item">
+          <h3><small>Certificate &middot; Coursera</small>Google IT Support Professional Certificate</h3>
+          <p><span class="edu-note">IN PROGRESS</span><br>Course 1, <strong>Technical Support Fundamentals</strong> &mdash; Modules 1&ndash;5 completed, final Module 6 completing <strong>December 2026</strong>.</p>
+        </div>
+        <div class="row-item">
+          <h3><small>Simulation training</small>ServiceDesk-Simulator</h3>
+          <p><strong>First-Line Support</strong> and <strong>IT Support Foundations</strong> ranks earned &mdash; <strong>1,645 points</strong> and <strong>10 badges</strong> across 74 resolved practice tickets.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact" aria-labelledby="contact-h">
+    <div class="wrap">
+      <div class="contact-card">
+        <h2 id="contact-h">Looking for someone who <em>stays with the problem?</em></h2>
+        <p>I&rsquo;m building toward a career in IT support one finished thing at a time &mdash; a live web app, 74 tickets, and Google training nearly through its first course. If your team needs an entry-level technician who explains things clearly and follows through, I&rsquo;d love to talk.</p>
+        <div class="contact-links">
+          <a class="clink clink-mail" href="mailto:janaeenimsaj@gmail.com">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+            <span>Email me<small>janaeenimsaj@gmail.com</small></span>
+          </a>
+          <a class="clink clink-gh" href="https://github.com/dollfacetech" target="_blank" rel="noopener">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            <span>GitHub<small>github.com/dollfacetech</small></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="fbrand">DollfaceTech</span>
+    <span>Jasmine Janaé Charleston &middot; Tallahassee, FL area</span>
+    <a href="https://stemrush.stemrushaudio.workers.dev" target="_blank" rel="noopener">StemRush, live &#8599;</a>
+  </div>
+</footer>
+
+<script>
+  // Decorative stem waveforms for the StemRush panel — fixed shapes, drawn once.
+  (function () {
+    var shapes = {
+      vocals: [18,34,52,78,64,42,26,44,72,92,80,58,36,22,38,66,88,100,82,60,40,28,50,76,90,70,48,30,20,36,62,84,74,52,34,24,42,68,86,64,44,28,18,30,54,72,58,38,22,14],
+      drums:  [100,30,18,22,86,28,16,20,100,32,18,24,88,30,16,20,100,28,18,22,90,30,16,20,100,32,18,24,86,28,16,20,100,30,18,22,88,30,16,20,100,28,18,24,90,30,16,20,100,26],
+      bass:   [46,62,74,80,76,66,54,44,50,68,82,88,84,72,58,46,52,70,84,90,86,74,60,48,54,72,86,90,84,70,56,44,50,68,82,86,80,68,54,44,52,70,82,78,66,52,42,36,30,24],
+      keys:   [24,30,38,34,28,44,58,52,40,32,48,66,72,60,46,36,30,42,60,78,84,70,54,42,34,46,64,80,76,62,48,38,30,40,56,70,66,52,40,32,28,38,52,62,54,42,32,26,20,16]
+    };
+    document.querySelectorAll("[data-wave]").forEach(function (el) {
+      var heights = shapes[el.getAttribute("data-wave")] || [];
+      heights.forEach(function (h) {
+        var bar = document.createElement("i");
+        bar.style.height = h + "%";
+        bar.style.opacity = (0.45 + (h / 100) * 0.55).toFixed(2);
+        el.appendChild(bar);
+      });
+    });
+  })();
+</script>
+</body>
+</html>
